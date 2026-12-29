@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>颜值测评 · 测测你的颜值在哪个段位？</title>
+<title>社交第一眼人设 · 颜值类型测评</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -34,20 +34,23 @@ body{
 
 /* cover */
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1.5px solid rgba(236,72,153,.28);color:#c0267a;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 4px 16px rgba(219,39,119,.10)}
-h1.title{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-size:clamp(40px,11.5vw,58px);line-height:1.18;margin:20px 0 6px;color:#5b214e;letter-spacing:.01em}
+h1.title{font-weight:900;font-size:clamp(31px,8.6vw,48px);line-height:1.28;margin:20px 0 6px;color:#1c1020;letter-spacing:.01em}
 h1.title .grad{background:linear-gradient(92deg,#ec4899,#a855f7 60%,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{font-size:16px;line-height:1.75;color:#7c4a72;margin:10px 2px 0}
 .subtitle b{color:#c0267a}
 .mirror{margin:24px auto 6px;width:min(300px,78vw);aspect-ratio:1/1.08;position:relative}
-.mirror .frame{position:absolute;inset:0;border-radius:50% 50% 48% 48%/42% 42% 46% 46%;background:linear-gradient(160deg,#ffd6ea,#e9d5ff 55%,#c7d2fe);border:3px solid rgba(255,255,255,.9);box-shadow:0 22px 50px rgba(168,85,247,.30),inset 0 0 0 8px rgba(255,255,255,.45);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mirror .frame{position:absolute;inset:0;border-radius:50% 50% 48% 48%/42% 42% 46% 46%;background:linear-gradient(160deg,#ffd6ea,#e9d5ff 55%,#c7d2fe);border:3px solid rgba(255,255,255,.9);box-shadow:0 22px 50px rgba(168,85,247,.30),inset 0 0 0 8px rgba(255,255,255,.45);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .mirror img{width:100%;height:100%;object-fit:cover;display:none}
 .mirror.has-photo img{display:block}
-.mirror .face{font-size:104px;line-height:1;filter:drop-shadow(0 10px 18px rgba(192,38,122,.28))}
-.mirror.has-photo .face{display:none}
+.mirror .cover-girl{width:76%;line-height:0}
+.mirror .cover-girl svg{width:100%;height:auto;display:block}
+.mirror.has-photo .cover-girl{display:none}
 .mirror .shine{position:absolute;top:9%;left:14%;width:26%;height:44%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));border-radius:999px;transform:rotate(18deg);pointer-events:none}
 .mirror .tag{position:absolute;right:-6px;bottom:16%;background:#fff;color:#c0267a;font-weight:900;font-size:13px;padding:8px 13px;border-radius:999px;box-shadow:0 8px 22px rgba(192,38,122,.22);transform:rotate(6deg)}
-.mirror .tag2{position:absolute;left:-10px;top:14%;background:#5b214e;color:#ffe4f1;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:999px;transform:rotate(-7deg);box-shadow:0 8px 20px rgba(91,33,78,.3)}
-.photo-box{background:rgba(255,255,255,.66);border:1.5px dashed rgba(192,38,122,.4);border-radius:22px;padding:16px;margin:20px 0 14px;text-align:center;backdrop-filter:blur(6px)}
+.mirror .tag2{position:absolute;left:-10px;top:14%;background:#1c1020;color:#ffe4f1;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:999px;transform:rotate(-7deg);box-shadow:0 8px 20px rgba(28,16,32,.3)}
+.type-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
+.type-chips span{background:rgba(255,255,255,.78);border:1.5px solid rgba(236,72,153,.22);border-radius:14px;padding:9px 2px;text-align:center;font-size:12.5px;font-weight:900;color:#5b214e}
+.photo-box{background:rgba(255,255,255,.66);border:1.5px dashed rgba(192,38,122,.4);border-radius:22px;padding:16px;margin:16px 0 14px;text-align:center;backdrop-filter:blur(6px)}
 .photo-box p{margin:0 0 4px;font-weight:700;font-size:15px}
 .photo-box small{display:block;color:#96628a;line-height:1.6;font-size:12.5px;margin-bottom:12px}
 .btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;min-height:52px;padding:14px 28px;font-size:17px;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
@@ -67,10 +70,10 @@ input[type=file]{display:none}
 .back-btn{appearance:none;border:1.5px solid rgba(168,85,247,.32);background:rgba(255,255,255,.72);color:#7c4a72;font-family:inherit;font-weight:700;font-size:14px;border-radius:999px;min-height:40px;padding:8px 16px;cursor:pointer}
 .back-btn:disabled{opacity:.35;cursor:default}
 .progress{height:14px;background:rgba(255,255,255,.65);border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(168,85,247,.18);margin-bottom:8px}
-.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f9a8d4,#ec4899,#a855f7);transition:width .45s cubic-bezier(.3,1.3,.5,1);position:relative}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f9a8d4,#ec4899,#a855f7);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
 .progress-note{text-align:right;font-size:12.5px;color:#a87b9e;font-weight:700;margin-bottom:16px;min-height:18px}
-.q-card{background:rgba(255,255,255,.86);border:2px solid rgba(255,255,255,.95);border-radius:30px;padding:26px 22px 22px;box-shadow:0 20px 46px rgba(168,85,247,.20);backdrop-filter:blur(8px)}
-.q-emoji{font-size:40px;line-height:1;margin-bottom:12px}
+.q-card{background:rgba(255,255,255,.88);border:2px solid rgba(255,255,255,.95);border-radius:30px;padding:26px 22px 22px;box-shadow:0 20px 46px rgba(168,85,247,.20);backdrop-filter:blur(8px)}
+.q-chip{display:inline-block;background:#1c1020;color:#ffe4f1;font-weight:900;font-size:13px;letter-spacing:.18em;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 .q-text{font-size:21px;font-weight:900;line-height:1.55;margin:0 0 6px;color:#4a2545}
 .q-sub{color:#96628a;font-size:13.5px;line-height:1.6;margin:0 0 18px}
 .options{display:grid;gap:11px}
@@ -82,36 +85,47 @@ input[type=file]{display:none}
 .opt.picked .letter{background:rgba(255,255,255,.28);color:#fff}
 .honest{text-align:center;color:#a87b9e;font-size:12.5px;margin:16px 8px 0;line-height:1.7}
 
-/* result */
-.result-card{position:relative;background:linear-gradient(165deg,#ffffff 0%,#fff2f8 42%,#f1eaff 100%);border:2.5px solid rgba(255,255,255,.95);border-radius:34px;padding:28px 22px 24px;box-shadow:0 26px 60px rgba(168,85,247,.30);overflow:hidden;text-align:center}
-.result-card::before{content:"✦ ♡ ✦";position:absolute;top:14px;left:0;right:0;color:rgba(236,72,153,.4);letter-spacing:1.2em;font-size:13px;text-indent:1.2em}
-.r-label{font-size:13px;font-weight:900;letter-spacing:.28em;color:#c0267a;margin:16px 0 2px;text-indent:.28em}
-.r-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 12px 30px rgba(219,39,119,.3);display:none;margin:14px auto 2px}
-.r-photo.show{display:block}
-.score-row{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:6px}
-.score-num{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:104px;line-height:1;background:linear-gradient(180deg,#ec4899,#9333ea);-webkit-background-clip:text;background-clip:text;color:transparent}
-.score-unit{font-weight:900;color:#a855f7;font-size:20px}
-.tier{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:33px;color:#5b214e;margin:4px 0 2px}
-.tier-sub{color:#96628a;font-size:13.5px;font-weight:700;margin:0}
-.archetype{display:inline-block;margin-top:16px;background:linear-gradient(92deg,#5b214e,#7e2a6d);color:#ffe4f1;font-weight:900;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(91,33,78,.3)}
-.roast{margin:18px 4px 0;background:rgba(255,255,255,.78);border:1.5px dashed rgba(236,72,153,.4);border-radius:19px;padding:15px 17px;font-size:15.5px;line-height:1.75;font-weight:700;color:#6d335f}
-.radar-wrap{margin:22px auto 2px;width:min(300px,84vw)}
+/* result — 配图-style type card */
+.result-card{position:relative;background:#ffffff;border:2.5px solid rgba(255,255,255,.95);border-radius:34px;padding:26px 20px 24px;box-shadow:0 26px 60px rgba(168,85,247,.30);overflow:hidden;text-align:center}
+.r-label{font-size:13px;font-weight:900;letter-spacing:.3em;color:#c0267a;margin:2px 0 4px;text-indent:.3em}
+.type-name{font-weight:900;font-size:clamp(40px,11vw,56px);line-height:1.15;color:#0d0d0f;margin:4px 0 6px;letter-spacing:.01em}
+.impression{font-size:15px;font-weight:700;color:#6d335f;line-height:1.7;margin:0 8px}
+.stage{position:relative;margin:10px auto 2px;max-width:440px;aspect-ratio:1/.94}
+.stage .girl{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:54%;max-width:250px;line-height:0}
+.stage .girl svg{width:100%;height:auto;display:block}
+.stage .r-photo{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:46%;aspect-ratio:1/1.12;object-fit:cover;border-radius:46% 46% 44% 44%/40% 40% 42% 42%;border:4px solid #fff;box-shadow:0 16px 36px rgba(219,39,119,.28);display:none}
+.stage.has-photo .r-photo{display:block}
+.stage.has-photo .girl{opacity:.16}
+.trait{position:absolute;z-index:2;font-weight:900;color:#0d0d0f;font-size:clamp(19px,5.8vw,27px);line-height:1.2;padding:1px 5px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.88) 58%,var(--hl,#ffd6ea) 58%)}
+.trait.t1{top:15%;left:0}
+.trait.t2{top:15%;right:0}
+.trait.t3{bottom:13%;left:0}
+.trait.t4{bottom:13%;right:0}
+.score-strip{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;background:linear-gradient(165deg,#fff2f8,#f1eaff);border:1.5px solid rgba(168,85,247,.22);border-radius:22px;padding:14px 18px}
+.score-row{display:flex;align-items:baseline;gap:4px}
+.score-num{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:58px;line-height:1;background:linear-gradient(180deg,#ec4899,#9333ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-unit{font-weight:900;color:#a855f7;font-size:16px}
+.score-side{text-align:left}
+.tier{font-weight:900;font-size:20px;color:#1c1020}
+.tier-sub{color:#96628a;font-size:13px;font-weight:700;margin:3px 0 0;line-height:1.55;max-width:250px}
+.roast{margin:16px 2px 0;background:rgba(255,247,251,.9);border:1.5px dashed rgba(236,72,153,.4);border-radius:19px;padding:15px 17px;font-size:15.5px;line-height:1.75;font-weight:700;color:#6d335f;text-align:left}
+.radar-wrap{margin:20px auto 2px;width:min(300px,84vw)}
 .radar-wrap svg{width:100%;height:auto;display:block}
 .bars{display:grid;gap:13px;margin:18px 2px 4px;text-align:left}
 .bar-row{display:grid;grid-template-columns:76px 1fr 36px;align-items:center;gap:10px;font-size:13.5px;font-weight:900;color:#6d335f}
 .bar-track{height:13px;background:rgba(233,213,255,.65);border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f9a8d4,#ec4899,#a855f7);transition:width .9s cubic-bezier(.3,1.2,.5,1)}
 .bar-val{text-align:right;color:#c0267a}
-.style-box{margin-top:20px;text-align:left;background:rgba(255,255,255,.8);border-radius:22px;padding:18px;border:1.5px solid rgba(168,85,247,.22)}
-.style-box h3{margin:0 0 12px;font-size:16px;color:#5b214e}
+.style-box{margin-top:20px;text-align:left;background:#fff7fb;border-radius:22px;padding:18px;border:1.5px solid rgba(168,85,247,.22)}
+.style-box h3{margin:0 0 12px;font-size:16px;color:#1c1020}
 .style-grid{display:grid;gap:11px}
 .style-item{display:flex;gap:11px;font-size:14px;line-height:1.65;color:#6d335f}
-.style-item .ic{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#ffe4f1;display:flex;align-items:center;justify-content:center;font-size:17px}
+.style-item .ic{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#ffe4f1;color:#c0267a;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
 .style-item b{color:#c0267a}
 .r-foot{margin-top:18px;font-size:12px;color:#b08aa6;letter-spacing:.14em;font-weight:700}
 .actions{display:grid;gap:11px;margin-top:20px}
 .actions .row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#5b214e;color:#ffe4f1;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(91,33,78,.4);opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;max-width:88vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#1c1020;color:#ffe4f1;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(28,16,32,.4);opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (min-width:640px){.wrap{padding-top:40px}.q-text{font-size:23px}}
 </style>
@@ -122,19 +136,21 @@ input[type=file]{display:none}
 
   <!-- COVER -->
   <section class="screen active" id="screen-cover">
-    <span class="badge">✦ 15 道题 · 约 1 分钟 · 测完想截图的那种</span>
-    <h1 class="title">测测你的颜值<br>在<span class="grad">哪个段位？</span></h1>
-    <p class="subtitle">先说好，这不是选美大赛，也没有毒舌评委。<br>就是一面<b>有点嘴甜的魔镜</b>，陪你把素颜、原相机、合照 C 位这些日常小事聊一遍，最后给你一个段位称号。</p>
+    <span class="badge">✦ 15 道题 · 约 1 分钟 · 8 种人设类型</span>
+    <h1 class="title">快来瞅一眼你的<br><span class="grad">『社交第一眼』</span>人设？</h1>
+    <p class="subtitle">谁懂啊宝子们，社交局还没开口，<b>脸早把“第一眼人设”焊死了</b>。15 道题测完，魔镜直接给你盖章：你到底是哪一型，顺带附上颜值分和段位。</p>
 
     <div class="mirror" id="mirror">
       <div class="frame">
-        <div class="face" aria-hidden="true">🪞</div>
+        <div class="cover-girl" id="cover-girl" aria-hidden="true"></div>
         <img id="cover-photo" alt="你选择的照片预览">
         <div class="shine"></div>
       </div>
       <div class="tag2">魔镜已上线</div>
-      <div class="tag">今天也要好看 ♡</div>
+      <div class="tag">你是哪一型？♡</div>
     </div>
+
+    <div class="type-chips" id="type-chips" aria-label="八种人设类型"></div>
 
     <div class="photo-box">
       <p>想让结果卡带上你的照片吗？（可选）</p>
@@ -157,7 +173,7 @@ input[type=file]{display:none}
     <div class="progress" role="progressbar" aria-label="测评进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><i id="progress-fill"></i></div>
     <div class="progress-note" id="progress-note"></div>
     <div class="q-card">
-      <div class="q-emoji" id="q-emoji" aria-hidden="true">🌸</div>
+      <span class="q-chip" id="q-chip">Q01</span>
       <h2 class="q-text" id="q-text"></h2>
       <p class="q-sub" id="q-sub"></p>
       <div class="options" id="options"></div>
@@ -168,12 +184,27 @@ input[type=file]{display:none}
   <!-- RESULT -->
   <section class="screen" id="screen-result">
     <div class="result-card" id="result-card">
-      <p class="r-label">魔 镜 鉴 定 报 告</p>
-      <img class="r-photo" id="result-photo" alt="你的照片">
-      <div class="score-row"><span class="score-num" id="score-num">0</span><span class="score-unit">分</span></div>
-      <div class="tier" id="tier-name"></div>
-      <p class="tier-sub" id="tier-sub"></p>
-      <div><span class="archetype" id="archetype"></span></div>
+      <p class="r-label">社 交 第 一 眼 人 设</p>
+      <div class="type-name" id="type-name"></div>
+      <p class="impression" id="impression"></p>
+
+      <div class="stage" id="stage">
+        <div class="girl" id="result-girl" aria-hidden="true"></div>
+        <img class="r-photo" id="result-photo" alt="你的照片">
+        <span class="trait t1" id="trait-0"></span>
+        <span class="trait t2" id="trait-1"></span>
+        <span class="trait t3" id="trait-2"></span>
+        <span class="trait t4" id="trait-3"></span>
+      </div>
+
+      <div class="score-strip">
+        <div class="score-row"><span class="score-num" id="score-num">0</span><span class="score-unit">分</span></div>
+        <div class="score-side">
+          <div class="tier" id="tier-name"></div>
+          <p class="tier-sub" id="tier-sub"></p>
+        </div>
+      </div>
+
       <p class="roast" id="roast"></p>
 
       <div class="radar-wrap" id="radar" aria-hidden="true"></div>
@@ -193,7 +224,7 @@ input[type=file]{display:none}
         <button class="btn btn-soft" id="home-btn" type="button">回到魔镜</button>
       </div>
     </div>
-    <p class="disclaimer">想发给朋友看？直接截上面的结果卡就很好看。分数不满意的话——睡一觉，明天再来，魔镜心情也看天气。</p>
+    <p class="disclaimer">想发给朋友看？直接截上面的结果卡就很好看。类型不满意的话——睡一觉，明天再来，魔镜心情也看天气。</p>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -209,83 +240,128 @@ for(var i=0;i<42;i++){var s=document.createElement('span');s.textContent=glyphs[
 
 /* dimensions: [五官精致度, 氛围感, 亲和力, 镜头感, 上镜指数] */
 var DIMS=['五官精致度','氛围感','亲和力','镜头感','上镜指数'];
-/* each option: t=text, v=score vector 0..3 per dimension */
+
+/* 8 types — index used by question tp points */
+var TYPES=[
+{name:'清冷白月光型',short:'清冷白月光',traits:['眉眼清冷','皮肤透亮','气质疏离','越看越美'],
+ impression:'社交第一眼：她还没开口，全场已经自动把音量调低了三分。',
+ roast:'毒舌一句：你这张脸自带“生人勿近”结界，搭讪的人排队排到门口又默默散了。善意提醒：偶尔笑一下，结界裂开的那道光，杀伤力翻倍。',
+ makeup:'底妆清透、眉眼留白，口红选低饱和的豆沙/裸粉',hair:'黑长直或低马尾，碎发留一点，疏离感就来了',outfit:'黑白灰加一件有质感的大衣，少即是多',
+ hairC:'#2b2b3a',outfitC:'#dbeafe',accent:'#38bdf8',hl:'#bae6fd',bg:'#e0f2fe',lip:'#e08aa0',style:'long',acc:'moon'},
+{name:'甜酷辣妹型',short:'甜酷辣妹',traits:['眼线带钩','笑容带糖','气场两米','甜中带刺'],
+ impression:'社交第一眼：甜是真甜，酷也是真酷，靠近之前先掂量一下自己。',
+ roast:'毒舌一句：你笑起来像小蛋糕，不笑的时候像小蛋糕旁边的刀。善意提醒：这反差就是你的武器，别为了合群把刺磨平。',
+ makeup:'眼线微微上挑，腮红扫在面中，唇色可以大胆一点',hair:'高马尾或大波浪，蓬松度是灵魂',outfit:'短上衣配工装裤/牛仔，甜和酷各占一半',
+ hairC:'#3d1f2a',outfitC:'#1f2430',accent:'#ec4899',hl:'#fbcfe8',bg:'#ffe4f1',lip:'#e11d63',style:'waves',acc:'bolt'},
+{name:'邻家初恋脸',short:'邻家初恋',traits:['笑眼弯弯','皮肤软糯','亲和力满','越看越甜'],
+ impression:'社交第一眼：像隔壁班那个让人想借橡皮、借完还想再借一次的人。',
+ roast:'毒舌一句：你的脸没有攻击性，只有“好想保护”的后遗症。善意提醒：亲和力是天赋，但该拒绝的时候，甜甜地说不也是一种本事。',
+ makeup:'伪素颜妆：润色隔离加淡淡腮红，像天生好气色',hair:'自然卷或低丸子头，毛茸茸的碎发最加分',outfit:'针织衫、白裙子、帆布鞋，清爽就是必杀技',
+ hairC:'#6b4226',outfitC:'#f9a8d4',accent:'#f472b6',hl:'#fbcfe8',bg:'#fff1f6',lip:'#f2829b',style:'bob',acc:'flower'},
+{name:'港风明艳型',short:'港风明艳',traits:['红唇夺目','眉眼浓烈','风情万种','一眼难忘'],
+ impression:'社交第一眼：她一进门，背景音乐自动切换成九十年代老歌。',
+ roast:'毒舌一句：你这颜值走的是“过目不忘”路线，路人回家路上还在想你。善意提醒：明艳最怕疲惫，睡眠就是你的补光灯。',
+ makeup:'红唇加浓眉，腮红大面积扫，复古感拉满',hair:'蓬松大卷发，发量感比发型更重要',outfit:'衬衫、牛仔、红色单品，明艳就要大大方方',
+ hairC:'#1f1410',outfitC:'#b91c1c',accent:'#dc2626',hl:'#fecaca',bg:'#fef2f2',lip:'#c81e1e',style:'waves',acc:'heart'},
+{name:'元气运动型',short:'元气运动',traits:['气色红润','鼻梁挺拔','开朗大使','元气满满'],
+ impression:'社交第一眼：像刚跑完步还顺手给全场买了冰美式，电量永远满格。',
+ roast:'毒舌一句：你的气色好到让熬夜党怀疑人生，腮红在你脸上都显得多余。善意提醒：元气也需要充电，别把自己耗成低电量模式。',
+ makeup:'轻底妆加橘调腮红，唇釉选水光感的蜜桃色',hair:'高马尾扎紧一点，碎发自然垂落最有活力',outfit:'运动风上衣配百褶裙/牛仔裤，干净利落',
+ hairC:'#8a5a33',outfitC:'#1d4ed8',accent:'#2563eb',hl:'#bfdbfe',bg:'#eff6ff',lip:'#f0785a',style:'ponytail',acc:'sun'},
+{name:'温柔知性型',short:'温柔知性',traits:['眉眼温润','书卷气浓','笑容治愈','越聊越爱'],
+ impression:'社交第一眼：说话之前就让人觉得“她肯定读过很多书，还很会安慰人”。',
+ roast:'毒舌一句：你这张脸自带降噪功能，吵架的人看见你都不好意思大声。善意提醒：温柔不是没脾气，你的边界感也值得被看见。',
+ makeup:'哑光底妆加利落眉形，眼影大地色，气质先行',hair:'侧分中长发，干净顺滑不拖泥带水',outfit:'针织、衬衫、长裙加金属小配饰，越简单越高级',
+ hairC:'#3d2c29',outfitC:'#9db89a',accent:'#5f8f5a',hl:'#cfe3cb',bg:'#f0f7ee',lip:'#d98a8a',style:'long',acc:'leaf'},
+{name:'古灵精怪型',short:'古灵精怪',traits:['眼睛会转','鬼点子多','表情丰富','快乐源泉'],
+ impression:'社交第一眼：她还没说话，表情包已经先发了三张，气氛组组长本长。',
+ roast:'毒舌一句：你的脸是动态的，截图永远截不到最美那一帧，因为下一帧更精彩。善意提醒：表情管理不用学，你的生动就是稀缺资源。',
+ makeup:'妆感越淡越好，保留一点小痣/雀斑，是你的记忆点',hair:'双丸子或半扎发，俏皮感直接拉满',outfit:'oversize 衬衫、彩色袜子、帆布包，像电影里走出来的人',
+ hairC:'#5b3a29',outfitC:'#f59e0b',accent:'#f59e0b',hl:'#fde68a',bg:'#fffbeb',lip:'#f2825a',style:'twin',acc:'star'},
+{name:'富家千金型',short:'富家千金',traits:['贵气逼人','皮肤发光','举止优雅','自带气场'],
+ impression:'社交第一眼：她端着一杯白水，都像在品鉴什么限量款，贵气藏不住。',
+ roast:'毒舌一句：你这气质，穿睡衣下楼拿外卖都像在走秀，保安都想给你开门。善意提醒：贵气最怕用力过猛，松弛一点反而更千金。',
+ makeup:'缎光底妆加精致眼妆，唇色选玫瑰豆沙，高级不张扬',hair:'大波浪或低盘发，发丝顺滑就是贵气本身',outfit:'小香风外套、珍珠配饰、浅色系，质感压过款式',
+ hairC:'#2e1f16',outfitC:'#e8c39a',accent:'#d97706',hl:'#fde8c8',bg:'#fff7ea',lip:'#d96a7a',style:'bun',acc:'crown'}
+];
+
+/* each option: t=text, v=dim vector 0..3, tp=[[typeIndex,points],...] */
 var QUESTIONS=[
-{emoji:'🌤️',q:'素颜出门买咖啡，被搭讪/被多看两眼的频率是？',sub:'诚实一点，魔镜的眼睛就是尺（并不）。',opts:[
- {t:'经常，店员都记住我了',v:[3,2,2,1,2]},
- {t:'偶尔，状态好的那几天',v:[2,2,2,1,1]},
- {t:'基本没有，我走路带风谁也看不清',v:[1,2,1,2,1]},
- {t:'素颜？我出门必全副武装',v:[2,1,1,3,2]}]},
-{emoji:'📱',q:'原相机和美颜相机里的你，差距有多大？',sub:'这一题，很多人选择沉默。',opts:[
- {t:'几乎没差，原相机就是我的主场',v:[3,1,1,3,3]},
- {t:'美颜就是加了层柔光，本人还是我',v:[2,2,2,2,2]},
- {t:'差距有点大，但我和原相机和解了',v:[1,2,3,1,1]},
- {t:'原相机？那是另一个人，我不认识',v:[1,3,1,2,2]}]},
-{emoji:'📸',q:'朋友合照时，你通常站在哪个位置？',sub:'C 位之争，从来不只是站位问题。',opts:[
- {t:'正中间，大家自动给我让位',v:[2,2,2,3,3]},
- {t:'靠中间，稳稳的幸福',v:[2,2,3,2,2]},
- {t:'边边角角，显脸小才是王道',v:[1,3,1,2,2]},
- {t:'我是拿手机的那个，掌控全局',v:[1,1,3,3,1]}]},
-{emoji:'💬',q:'你最常在什么场景被夸好看？',sub:'想想最近一次被夸，是什么时候。',opts:[
- {t:'刚睡醒/素颜的时候，被夸皮肤好',v:[3,1,2,1,2]},
- {t:'精心打扮出门，回头率拉满',v:[2,3,1,2,2]},
- {t:'笑起来的时候，说我整个人在发光',v:[1,2,3,2,2]},
- {t:'拍照发朋友圈，评论区沦陷',v:[2,2,1,3,3]}]},
-{emoji:'💇',q:'发型翻车（剪坏/睡乱/被风吹成海胆）后，你的恢复力？',sub:'颜值真正的试金石，是翻车现场。',opts:[
- {t:'无所谓，乱发也有乱发的美',v:[2,3,2,2,2]},
- {t:'扎起来/戴帽子，十分钟满血复活',v:[2,2,2,2,2]},
- {t:'靠妆容和穿搭把场子找回来',v:[2,2,1,3,2]},
- {t:'直接摆烂，今天主打一个松弛感',v:[1,2,3,1,1]}]},
-{emoji:'🌙',q:'熬夜到凌晨三点，第二天的你是什么状态？',sub:'黑眼圈和颜值，只能活一个？',opts:[
- {t:'照样能打，熬夜不写在脸上',v:[3,1,2,2,3]},
- {t:'有点肿，但洗把脸就回来了',v:[2,2,2,2,2]},
- {t:'靠咖啡和遮瑕续命，效果还行',v:[2,2,1,2,2]},
- {t:'整个人像被抽干，靠氛围感硬撑',v:[1,3,2,1,1]}]},
-{emoji:'😄',q:'你笑起来的杀伤力，大概是什么级别？',sub:'据说笑容是最便宜的医美。',opts:[
- {t:'一笑全场安静，杀伤力拉满',v:[2,2,3,3,3]},
- {t:'很感染人，朋友说看我笑就开心',v:[1,2,3,2,2]},
- {t:'淡淡的笑，走清冷挂路线',v:[2,3,1,2,2]},
- {t:'我平时不怎么笑，笑是限定皮肤',v:[3,2,1,2,2]}]},
-{emoji:'🪞',q:'你的侧脸和下颌线，自己打几分？',sub:'偷偷照镜子看侧脸这件事，大家都干过。',opts:[
- {t:'线条利落，侧脸比正脸还绝',v:[3,2,1,3,3]},
- {t:'还不错，拍照会特意找角度',v:[2,2,1,3,2]},
- {t:'柔和圆润型，看着就很好相处',v:[1,1,3,1,2]},
- {t:'没研究过，我的脸我说了算',v:[2,3,2,1,1]}]},
-{emoji:'👗',q:'你的穿搭氛围感，通常靠什么撑起来？',sub:'衣服穿人，还是人穿衣服？',opts:[
- {t:'随便穿都好看，衣架子本架',v:[3,2,1,2,3]},
- {t:'配色和版型，我很会挑',v:[2,3,1,2,2]},
- {t:'发型妆容全套配合，出门即大片',v:[2,3,1,3,2]},
- {t:'舒服最重要，松弛感就是我的氛围',v:[1,2,3,1,2]}]},
-{emoji:'🚶',q:'走在街上，路人回头看你的概率？',sub:'回头率，是颜值最诚实的投票。',opts:[
- {t:'经常回头，我都习惯了',v:[3,3,1,2,2]},
- {t:'打扮好的日子，回头率明显上升',v:[2,3,1,2,2]},
- {t:'回头的大多是被我的笑声吸引的',v:[1,1,3,2,1]},
- {t:'没人回头，但我走出了自己的气场',v:[2,3,2,1,2]}]},
-{emoji:'🪪',q:'证件照/身份证照片，你敢不敢拿出来给人看？',sub:'证件照，是颜值的照妖镜。',opts:[
- {t:'敢，还挺好看的，逢人就炫',v:[3,1,2,3,3]},
- {t:'还行吧，至少不像通缉令',v:[2,1,2,2,2]},
- {t:'能不看就不看，眼不见为净',v:[1,2,2,1,1]},
- {t:'我证件照一般，但真人比照片好看',v:[2,3,3,1,1]}]},
-{emoji:'🎥',q:'视频通话里的你，和真人比怎么样？',sub:'前置摄像头，多少人的噩梦。',opts:[
- {t:'视频里更上镜，镜头爱我',v:[2,2,2,3,3]},
- {t:'差不多，找好光线就没问题',v:[2,2,2,2,2]},
- {t:'真人好看很多，视频吃颜值',v:[2,3,3,1,1]},
- {t:'我只开语音，神秘感拉满',v:[1,3,1,1,2]}]},
-{emoji:'💄',q:'被问过口红色号/香水/穿搭链接吗？',sub:'被问链接，是对品味的最高认证。',opts:[
- {t:'经常被问，我是行走的种草机',v:[2,3,2,2,2]},
- {t:'偶尔，被夸的那天通常被问',v:[2,2,2,2,2]},
- {t:'很少，大家夸我本人比较多',v:[3,1,3,1,2]},
- {t:'没被问过，但我会主动安利',v:[1,2,3,2,1]}]},
-{emoji:'🖼️',q:'合照发出去前，你被 P 掉/被裁掉的风险有多大？',sub:'这一题有点扎心，但魔镜保证温柔。',opts:[
- {t:'零风险，我是合照的门面担当',v:[3,2,2,3,3]},
- {t:'很低，大家修图都先保我',v:[2,2,2,2,2]},
- {t:'一半一半，看当天状态',v:[1,2,2,2,1]},
- {t:'经常被裁，但我单人照绝美',v:[2,3,1,3,2]}]},
-{emoji:'✨',q:'最后，你觉得自己的气质更偏哪一种？',sub:'选最像你的那个，魔镜要下结论了。',opts:[
- {t:'清冷疏离，不笑的时候很有距离感',v:[3,3,0,2,2]},
- {t:'甜美亲和，一看就很好说话',v:[2,2,3,2,2]},
- {t:'明艳大气，走到哪都是焦点',v:[3,3,1,3,2]},
- {t:'松弛随性，自带故事感',v:[1,3,2,2,2]}]}
+{q:'社交局刚进门，你还没开口，别人对你的第一印象多半是？',sub:'脸先发言，嘴后跟上，这就是第一眼人设。',opts:[
+ {t:'“好有距离感……不敢搭话”',v:[3,3,0,2,2],tp:[[0,3],[7,1]]},
+ {t:'“这姐姐好酷，想认识一下”',v:[2,3,1,3,2],tp:[[1,3],[3,1]]},
+ {t:'“看起来好好相处，想坐她旁边”',v:[2,2,3,2,2],tp:[[2,3],[5,1]]},
+ {t:'“她一进来，整个房间都亮了”',v:[3,3,2,2,3],tp:[[4,2],[7,2]]}]},
+{q:'被要微信/联系方式，通常发生在什么场景？',sub:'没有被要过？那就选你最可能被要的场景。',opts:[
+ {t:'咖啡店安静看书，被小心翼翼地问',v:[2,3,2,1,2],tp:[[5,3],[0,1]]},
+ {t:'健身房/球场，刚运动完气色正好',v:[2,2,3,2,2],tp:[[4,3],[1,1]]},
+ {t:'朋友局上笑得最大声，顺手就加了',v:[1,2,3,2,2],tp:[[6,3],[2,1]]},
+ {t:'商场随手一逛，被当成模特/网红',v:[3,3,1,3,3],tp:[[7,2],[3,2]]}]},
+{q:'朋友合照时，你通常站在哪个位置？',sub:'C 位之争，从来不只是站位问题。',opts:[
+ {t:'正中间，大家自动给我让位',v:[3,2,2,3,3],tp:[[7,2],[3,2]]},
+ {t:'边边角角，显脸小才是王道',v:[2,3,1,3,2],tp:[[0,2],[1,2]]},
+ {t:'我是拿手机的那个，掌控全局',v:[1,2,3,3,1],tp:[[6,3],[5,1]]},
+ {t:'随便站，笑就完事了',v:[2,2,3,2,2],tp:[[4,2],[2,2]]}]},
+{q:'原相机和美颜相机里的你，差距有多大？',sub:'这一题，很多人选择沉默。',opts:[
+ {t:'几乎没差，原相机就是我的主场',v:[3,1,1,3,3],tp:[[0,2],[7,2]]},
+ {t:'美颜就是加了层柔光，本人还是我',v:[2,2,3,2,2],tp:[[2,2],[5,2]]},
+ {t:'差距有点大，但我和原相机和解了',v:[1,3,2,2,2],tp:[[3,2],[1,2]]},
+ {t:'原相机？那是另一个人，我不认识',v:[1,3,1,2,2],tp:[[6,2],[1,1]]}]},
+{q:'证件照/身份证照片，你敢不敢拿出来给人看？',sub:'证件照，是颜值的照妖镜。',opts:[
+ {t:'敢，还挺好看的，逢人就炫',v:[3,1,2,3,3],tp:[[0,2],[7,1]]},
+ {t:'还行吧，至少不像通缉令',v:[2,1,3,2,2],tp:[[5,2],[2,1]]},
+ {t:'能不看就不看，眼不见为净',v:[1,2,2,1,1],tp:[[6,3]]},
+ {t:'证件照一般，但真人比照片好看十倍',v:[2,3,3,1,2],tp:[[3,2],[4,2]]}]},
+{q:'走在街上，路人回头看你的概率？',sub:'回头率，是颜值最诚实的投票。',opts:[
+ {t:'经常回头，我都习惯了',v:[3,3,1,2,3],tp:[[3,2],[7,2]]},
+ {t:'打扮好的日子，回头率明显上升',v:[2,3,1,2,2],tp:[[1,3],[3,1]]},
+ {t:'回头的大多是被我的笑声吸引的',v:[1,1,3,2,1],tp:[[6,2],[4,2]]},
+ {t:'没人回头，但我走出了自己的气场',v:[2,3,1,1,2],tp:[[0,3],[5,1]]}]},
+{q:'你最常在什么场景被夸好看？',sub:'想想最近一次被夸，是什么时候。',opts:[
+ {t:'素颜的时候，被夸皮肤好到发光',v:[3,1,2,1,3],tp:[[0,2],[7,2]]},
+ {t:'精心打扮出门，回头率拉满',v:[2,3,1,3,2],tp:[[3,2],[1,2]]},
+ {t:'笑起来的时候，说我整个人在发光',v:[1,2,3,2,2],tp:[[4,2],[2,2]]},
+ {t:'拍照发朋友圈，评论区沦陷',v:[2,2,1,3,3],tp:[[7,1],[1,2],[6,1]]}]},
+{q:'发型翻车（剪坏/睡乱/被风吹成海胆）后，你的恢复力？',sub:'颜值真正的试金石，是翻车现场。',opts:[
+ {t:'无所谓，乱发也有乱发的美',v:[2,3,2,2,2],tp:[[0,2],[3,2]]},
+ {t:'扎起来/戴帽子，十分钟满血复活',v:[2,2,2,2,2],tp:[[4,2],[1,2]]},
+ {t:'靠妆容和穿搭把场子找回来',v:[2,2,1,3,2],tp:[[1,2],[7,2]]},
+ {t:'直接摆烂，今天主打一个松弛感',v:[1,2,3,1,1],tp:[[6,2],[5,2]]}]},
+{q:'熬夜到凌晨三点，第二天的你是什么状态？',sub:'黑眼圈和颜值，只能活一个？',opts:[
+ {t:'照样能打，熬夜不写在脸上',v:[3,1,2,2,3],tp:[[7,2],[0,2]]},
+ {t:'有点肿，但洗把脸就回来了',v:[2,2,3,2,2],tp:[[5,2],[2,2]]},
+ {t:'靠咖啡和遮瑕续命，效果还行',v:[2,2,1,2,2],tp:[[1,3],[3,1]]},
+ {t:'整个人像被抽干，靠氛围感硬撑',v:[1,3,2,1,1],tp:[[3,2],[6,2]]}]},
+{q:'你笑起来的杀伤力，大概是什么级别？',sub:'据说笑容是最便宜的医美。',opts:[
+ {t:'一笑全场安静，杀伤力拉满',v:[3,2,2,3,3],tp:[[3,2],[7,2]]},
+ {t:'很感染人，朋友说看我笑就开心',v:[1,2,3,2,2],tp:[[4,2],[2,2]]},
+ {t:'淡淡的笑，走清冷挂路线',v:[3,3,0,2,2],tp:[[0,3],[5,1]]},
+ {t:'我平时不怎么笑，笑是限定皮肤',v:[2,2,1,2,2],tp:[[6,2],[1,2]]}]},
+{q:'你的穿搭氛围感，通常靠什么撑起来？',sub:'衣服穿人，还是人穿衣服？',opts:[
+ {t:'随便穿都好看，衣架子本架',v:[3,2,1,2,3],tp:[[7,2],[0,2]]},
+ {t:'配色和版型，我很会挑',v:[2,3,1,2,2],tp:[[5,2],[1,2]]},
+ {t:'发型妆容全套配合，出门即大片',v:[2,3,1,3,2],tp:[[3,2],[1,2]]},
+ {t:'舒服最重要，松弛感就是我的氛围',v:[1,2,3,1,2],tp:[[6,2],[4,2]]}]},
+{q:'朋友形容你的气质，最常用哪个词？',sub:'想想他们喝多了说真话的时候。',opts:[
+ {t:'清冷疏离，不笑的时候很有距离感',v:[3,3,0,2,2],tp:[[0,3]]},
+ {t:'甜美亲和，一看就很好说话',v:[2,2,3,2,2],tp:[[2,3],[4,1]]},
+ {t:'明艳大气，走到哪都是焦点',v:[3,3,1,3,2],tp:[[3,2],[7,2]]},
+ {t:'松弛随性，自带故事感',v:[1,3,2,2,2],tp:[[5,2],[6,2]]}]},
+{q:'你的眼神，属于哪一种？',sub:'眼睛是心灵的窗户，也是人设的招牌。',opts:[
+ {t:'看人淡淡的，清冷又疏离',v:[3,3,0,2,2],tp:[[0,2],[7,2]]},
+ {t:'笑眼弯弯，一看就没心机',v:[2,2,3,2,2],tp:[[2,2],[4,2]]},
+ {t:'眼线一画，谁都不爱',v:[2,3,0,3,2],tp:[[1,2],[3,2]]},
+ {t:'眼睛滴溜溜转，鬼点子藏不住',v:[1,2,3,2,2],tp:[[6,3],[5,1]]}]},
+{q:'出门被误认过吗？最像哪种？',sub:'路人的眼睛，有时候比魔镜还毒。',opts:[
+ {t:'被当成留学生/艺术生',v:[2,3,2,1,2],tp:[[5,2],[0,2]]},
+ {t:'被当成健身博主/运动达人',v:[2,2,3,2,2],tp:[[4,3],[1,1]]},
+ {t:'被当成网红/模特',v:[3,3,1,3,3],tp:[[7,2],[3,2]]},
+ {t:'被当成高中生，查我身份证',v:[2,2,3,1,2],tp:[[2,2],[6,2]]}]},
+{q:'最后一题：你觉得自己更像哪一种？',sub:'选最像你的那个，魔镜要盖章了。',opts:[
+ {t:'白月光 / 初恋脸，安静但难忘',v:[3,3,2,2,3],tp:[[0,3],[2,3]]},
+ {t:'辣妹 / 明艳大美女，气场全开',v:[3,3,1,3,3],tp:[[1,3],[3,3]]},
+ {t:'元气满满 / 古灵精怪，快乐源泉',v:[2,2,3,2,2],tp:[[4,3],[6,3]]},
+ {t:'温柔知性 / 富家千金，贵气又治愈',v:[2,3,3,2,2],tp:[[5,3],[7,3]]}]}
 ];
 
 var TIERS=[
@@ -298,32 +374,67 @@ var TIERS=[
  {min:67,name:'清爽邻家派',sub:'越看越顺眼，耐看是你的隐藏技能'},
  {min:0, name:'耐看型潜力股',sub:'潜力股的意思是：涨幅空间巨大'}
 ];
-var ROASTS={
- '行走的画报':'毒舌一句：你这颜值再往上走，就要交“扰乱街景税”了。善意提醒：给普通人留条活路，合照站边上一点。',
- '人间反光板':'毒舌一句：和你合照的朋友，修图软件都要多开一个图层。善意提醒：你的光，分一点给黑眼圈管理就完美了。',
- '颜值天花板预备役':'毒舌一句：离天花板就差一个好觉和一杯水。善意提醒：别熬夜了，天花板不等人。',
- '镜头宠儿':'毒舌一句：真人已经很好看了，镜头里还加分，这合理吗？善意提醒：证件照这种小场面，就别跟我们计较了。',
- '回头率担当':'毒舌一句：回头率这么高，脖子扭伤的路人可以找你索赔。善意提醒：状态起伏时别慌，你的底子撑得住。',
- '氛围感选手':'毒舌一句：五官单看都不抢戏，凑一起就是一部电影。善意提醒：你的氛围感怕熬夜，早睡是你的外挂。',
- '清爽邻家派':'毒舌一句：第一眼不惊艳，第二眼开始上头，第三眼已经存图了。善意提醒：多笑笑，你的亲和力是隐藏王牌。',
- '耐看型潜力股':'毒舌一句：魔镜看了半天，结论是——这张脸越看越有味道。善意提醒：潜力股最怕自我放弃，发型和睡眠先支棱起来。'
-};
-var ARCHETYPES=[
- {key:'清冷白月光',desc:'清冷白月光型',makeup:'底妆清透、眉眼留白，口红选低饱和的豆沙/裸粉',hair:'黑长直或低马尾，碎发留一点，疏离感就来了',outfit:'黑白灰+一件有质感的大衣，少即是多'},
- {key:'甜酷辣妹',desc:'甜酷辣妹型',makeup:'眼线微微上挑，腮红扫在面中，唇色可以大胆一点',hair:'高马尾或大波浪，蓬松度是灵魂',outfit:'短上衣配工装裤/牛仔，甜和酷各占一半'},
- {key:'邻家初恋脸',desc:'邻家初恋脸型',makeup:'伪素颜妆：润色隔离+淡淡腮红，像天生好气色',hair:'自然卷或低丸子头，毛茸茸的碎发最加分',outfit:'针织衫、白裙子、帆布鞋，清爽就是必杀技'},
- {key:'港风明艳',desc:'港风明艳型',makeup:'红唇+浓眉，腮红大面积扫，复古感拉满',hair:'蓬松大卷发，发量感比发型更重要',outfit:'衬衫、牛仔、红色单品，明艳就要大大方方'},
- {key:'元气甜妹',desc:'元气甜妹型',makeup:'卧蚕和腮红是本体，唇釉选水光感的蜜桃色',hair:'双马尾/半扎发，蝴蝶结发饰安排上',outfit:'格纹、泡泡袖、浅色系，甜度超标预警'},
- {key:'高级感御姐',desc:'高级感御姐型',makeup:'哑光底妆+利落眉形，眼影大地色，气场先行',hair:'大光明或侧分长发，干净利落不拖泥带水',outfit:'西装、长裙、金属配饰，走路带风那种'},
- {key:'盐系故事感',desc:'盐系故事感型',makeup:'妆感越淡越好，保留一点小雀斑/痣，是你的记忆点',hair:'随性的中长发，风吹乱了也好看',outfit:'oversize 衬衫、帆布包，像电影里走出来的人'}
-];
-var NOTES=['魔镜正在认真端详你…','这一题，很多人纠结了很久','魔镜点点头，继续','你的气质开始显形了','快了快了，魔镜已经有数了','最后几题，别紧张','魔镜深吸一口气…'];
+var NOTES=['魔镜正在认真端详你…','这一题，很多人纠结了很久','魔镜点点头，继续','你的第一眼人设开始显形了','快了快了，魔镜已经有数了','最后几题，别紧张','魔镜深吸一口气…'];
+
+/* illustrated girl motif per type (inline SVG, no emoji) */
+function accessorySVG(t){
+  var a=t.accent;
+  switch(t.acc){
+    case 'moon':return '<path d="M198 30a27 27 0 1 0 16 42 21 21 0 1 1-16-42z" fill="'+a+'"/>';
+    case 'bolt':return '<polygon points="206,22 182,66 200,66 188,98 222,52 202,52" fill="'+a+'"/>';
+    case 'flower':return '<g fill="'+a+'"><circle cx="200" cy="34" r="11"/><circle cx="218" cy="48" r="11"/><circle cx="211" cy="68" r="11"/><circle cx="189" cy="68" r="11"/><circle cx="182" cy="48" r="11"/></g><circle cx="200" cy="52" r="9" fill="#fde68a"/>';
+    case 'heart':return '<path d="M200 82C172 60 176 30 196 30c8 0 12 5 14 9 2-4 6-9 14-9 20 0 24 30-4 52l-10 8z" fill="'+a+'" transform="translate(-10,-4) scale(.92)"/>';
+    case 'sun':return '<g stroke="'+a+'" stroke-width="6" stroke-linecap="round"><line x1="200" y1="16" x2="200" y2="30"/><line x1="200" y1="78" x2="200" y2="92"/><line x1="162" y1="54" x2="176" y2="54"/><line x1="224" y1="54" x2="238" y2="54"/><line x1="173" y1="27" x2="183" y2="37"/><line x1="217" y1="71" x2="227" y2="81"/><line x1="227" y1="27" x2="217" y2="37"/><line x1="183" y1="71" x2="173" y2="81"/></g><circle cx="200" cy="54" r="19" fill="#fbbf24"/>';
+    case 'leaf':return '<path d="M182 84C178 48 200 26 232 22c2 34-16 58-50 62z" fill="'+a+'"/><path d="M186 80C198 58 212 42 228 28" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    case 'star':return '<polygon points="200,20 209,46 237,47 215,64 223,91 200,75 177,91 185,64 163,47 191,46" fill="'+a+'"/>';
+    case 'crown':return '<polygon points="172,78 166,38 190,58 200,30 210,58 234,38 228,78" fill="#f5c542" stroke="'+a+'" stroke-width="3" stroke-linejoin="round"/><circle cx="200" cy="66" r="6" fill="'+a+'"/>';
+  }
+  return '';
+}
+function girlSVG(t){
+  var hairBack='';
+  if(t.style==='ponytail'){
+    hairBack='<ellipse cx="182" cy="105" rx="24" ry="72" fill="'+t.hairC+'" transform="rotate(-14 182 105)"/>'+
+             '<path d="M62 118Q60 42 120 40Q180 42 178 118L172 150Q120 132 68 150Z" fill="'+t.hairC+'"/>';
+  }else if(t.style==='twin'){
+    hairBack='<ellipse cx="52" cy="128" rx="26" ry="58" fill="'+t.hairC+'"/><ellipse cx="188" cy="128" rx="26" ry="58" fill="'+t.hairC+'"/>'+
+             '<path d="M62 118Q60 42 120 40Q180 42 178 118L172 150Q120 132 68 150Z" fill="'+t.hairC+'"/>';
+  }else if(t.style==='bun'){
+    hairBack='<circle cx="120" cy="34" r="26" fill="'+t.hairC+'"/>'+
+             '<path d="M58 150Q52 44 120 42Q188 44 182 150L186 205Q120 224 54 205Z" fill="'+t.hairC+'"/>';
+  }else if(t.style==='bob'){
+    hairBack='<path d="M56 160Q50 42 120 40Q190 42 184 160Q184 188 160 190Q120 178 80 190Q56 188 56 160Z" fill="'+t.hairC+'"/>';
+  }else{ /* long / waves */
+    hairBack='<path d="M54 205Q46 44 120 40Q194 44 186 205Q186 232 158 228Q120 216 82 228Q54 232 54 205Z" fill="'+t.hairC+'"/>';
+  }
+  return '<svg viewBox="0 0 240 300" role="img" aria-label="'+t.name+'插画">'+
+    '<circle cx="120" cy="146" r="108" fill="'+t.bg+'"/>'+
+    hairBack+
+    '<rect x="108" y="168" width="24" height="34" rx="10" fill="#ffd9c4"/>'+
+    '<path d="M56 300Q62 226 120 218Q178 226 184 300Z" fill="'+t.outfitC+'"/>'+
+    '<path d="M98 222L120 248L142 222L132 216L120 230L108 216Z" fill="#ffffff" opacity=".9"/>'+
+    '<ellipse cx="120" cy="116" rx="52" ry="60" fill="#ffe3d3"/>'+
+    '<path d="M68 112Q70 54 120 52Q170 54 172 112Q152 78 120 80Q88 78 68 112Z" fill="'+t.hairC+'"/>'+
+    '<path d="M84 106Q94 100 104 106" stroke="'+t.hairC+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M136 106Q146 100 156 106" stroke="'+t.hairC+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="95" cy="122" rx="7" ry="9" fill="#2b1a22"/><ellipse cx="145" cy="122" rx="7" ry="9" fill="#2b1a22"/>'+
+    '<circle cx="97.5" cy="118.5" r="2.4" fill="#fff"/><circle cx="147.5" cy="118.5" r="2.4" fill="#fff"/>'+
+    '<ellipse cx="82" cy="142" rx="11" ry="6.5" fill="#f9a8c0" opacity=".65"/><ellipse cx="158" cy="142" rx="11" ry="6.5" fill="#f9a8c0" opacity=".65"/>'+
+    '<path d="M120 132Q117 140 121 143" stroke="#e0a184" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+    '<path d="M106 156Q120 166 134 156Q120 174 106 156Z" fill="'+t.lip+'"/>'+
+    accessorySVG(t)+
+  '</svg>';
+}
 
 var answers=[],current=0,photoURL=null,lastResult=null;
 var $=function(id){return document.getElementById(id)};
 function show(id){['screen-cover','screen-quiz','screen-result'].forEach(function(s){$(s).classList.toggle('active',s===id)});window.scrollTo({top:0,behavior:'smooth'})}
 var toastTimer=null;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* cover girl + type chips */
+$('cover-girl').innerHTML=girlSVG(TYPES[4]);
+TYPES.forEach(function(t){var s=document.createElement('span');s.textContent=t.short;$('type-chips').appendChild(s)});
 
 /* photo (local preview only) */
 $('photo-btn').addEventListener('click',function(){$('photo-input').click()});
@@ -344,12 +455,12 @@ $('home-btn').addEventListener('click',function(){show('screen-cover')});
 function renderQ(){
   var q=QUESTIONS[current];
   $('q-count').textContent='第 '+(current+1)+' / '+QUESTIONS.length+' 题';
+  $('q-chip').textContent='Q'+(current+1<10?'0':'')+(current+1);
   $('back-btn').disabled=current===0;
   var pct=Math.round(current/QUESTIONS.length*100);
   $('progress-fill').style.width=pct+'%';
   $('progress-bar').setAttribute('aria-valuenow',pct);
   $('progress-note').textContent=NOTES[Math.min(NOTES.length-1,Math.floor(current/2.2))];
-  $('q-emoji').textContent=q.emoji;
   $('q-text').textContent=q.q;
   $('q-sub').textContent=q.sub;
   var box=$('options');box.innerHTML='';
@@ -371,30 +482,30 @@ function renderQ(){
 }
 
 function finish(){
-  var raw=[0,0,0,0,0],max=[0,0,0,0,0];
+  var raw=[0,0,0,0,0],max=[0,0,0,0,0],typeScore=[0,0,0,0,0,0,0,0];
   QUESTIONS.forEach(function(q,qi){
+    var picked=q.opts[answers[qi]];
     for(var d=0;d<5;d++){
       var m=0;q.opts.forEach(function(o){if(o.v[d]>m)m=o.v[d]});
-      max[d]+=m;raw[d]+=q.opts[answers[qi]].v[d];
+      max[d]+=m;raw[d]+=picked.v[d];
     }
+    picked.tp.forEach(function(p){typeScore[p[0]]+=p[1]});
   });
-  var dims=raw.map(function(r,d){return Math.round(55+ (max[d]?r/max[d]:0)*44)}); /* 55–99, generous */
+  var dims=raw.map(function(r,d){return Math.round(55+(max[d]?r/max[d]:0)*44)}); /* 55–99, generous */
   var totalRaw=raw.reduce(function(a,b){return a+b},0),totalMax=max.reduce(function(a,b){return a+b},0);
   var score=Math.round(62+(totalRaw/totalMax)*37); /* 62–99 */
   if(score>99)score=99;if(score<62)score=62;
   var tier=TIERS[TIERS.length-1];
   for(var i=0;i<TIERS.length;i++){if(score>=TIERS[i].min){tier=TIERS[i];break}}
-  /* archetype from strongest dimensions + last answer flavour */
-  var top=dims.indexOf(Math.max.apply(null,dims));
-  var arch;
-  if(answers[14]===0)arch=ARCHETYPES[0];
-  else if(answers[14]===2)arch=ARCHETYPES[3];
-  else if(answers[14]===3)arch=ARCHETYPES[6];
-  else if(top===2)arch=ARCHETYPES[2];
-  else if(top===3||top===4)arch=ARCHETYPES[1];
-  else if(top===1)arch=ARCHETYPES[4];
-  else arch=ARCHETYPES[5];
-  lastResult={score:score,tier:tier,arch:arch,dims:dims};
+  /* type: highest points; tie broken by the final self-rating answer */
+  var best=Math.max.apply(null,typeScore);
+  var candidates=typeScore.map(function(v,idx){return v===best?idx:-1}).filter(function(v){return v>=0});
+  var typeIdx=candidates[0];
+  if(candidates.length>1){
+    var lastTp=QUESTIONS[QUESTIONS.length-1].opts[answers[QUESTIONS.length-1]].tp;
+    for(var j=0;j<lastTp.length;j++){if(candidates.indexOf(lastTp[j][0])>=0){typeIdx=lastTp[j][0];break}}
+  }
+  lastResult={score:score,tier:tier,type:TYPES[typeIdx],dims:dims};
   renderResult();
   show('screen-result');
 }
@@ -418,11 +529,16 @@ function radarSVG(dims){
 }
 
 function renderResult(){
-  var r=lastResult;
-  $('tier-name').textContent='「'+r.tier.name+'」';
+  var r=lastResult,t=r.type;
+  $('type-name').textContent=t.name;
+  $('impression').textContent=t.impression;
+  $('result-girl').innerHTML=girlSVG(t);
+  t.traits.forEach(function(tr,idx){
+    var el=$('trait-'+idx);el.textContent=tr;el.style.setProperty('--hl',t.hl);
+  });
+  $('tier-name').textContent='颜值段位「'+r.tier.name+'」';
   $('tier-sub').textContent=r.tier.sub;
-  $('archetype').textContent='同款氛围 · '+r.arch.desc;
-  $('roast').textContent=ROASTS[r.tier.name];
+  $('roast').textContent=t.roast;
   $('radar').innerHTML=radarSVG(r.dims);
   var bars=$('bars');bars.innerHTML='';
   r.dims.forEach(function(v,d){
@@ -435,28 +551,29 @@ function renderResult(){
   var weak=r.dims.indexOf(Math.min.apply(null,r.dims));
   var weakTip=['五官是耐看型的，眉形修干净一点，精致度立刻+5','氛围感靠睡眠和发型，早睡一周试试，魔镜保证有变化','亲和力是慢热型，多笑一下，距离感瞬间融化','镜头感可以练：拍照时下巴微收、眼神看镜头上方一点点','上镜靠光线：面朝窗户拍，颜值自动加滤镜'][weak];
   $('style-grid').innerHTML='';
-  [['💄','妆容',r.arch.makeup],['💇','发型',r.arch.hair],['👗','穿搭',r.arch.outfit],['🌱','小提醒',weakTip]].forEach(function(it){
+  [['妆','妆容',t.makeup],['发','发型',t.hair],['搭','穿搭',t.outfit],['醒','小提醒',weakTip]].forEach(function(it){
     var div=document.createElement('div');div.className='style-item';
     div.innerHTML='<span class="ic">'+it[0]+'</span><span><b></b>：<span class="tx"></span></span>';
     div.querySelector('b').textContent=it[1];div.querySelector('.tx').textContent=it[2];
     $('style-grid').appendChild(div);
   });
-  var rp=$('result-photo');
-  if(photoURL){rp.src=photoURL;rp.classList.add('show')}else{rp.classList.remove('show');rp.removeAttribute('src')}
+  var rp=$('result-photo'),stage=$('stage');
+  if(photoURL){rp.src=photoURL;stage.classList.add('has-photo')}else{stage.classList.remove('has-photo');rp.removeAttribute('src')}
   /* count-up: starts near the final score so a mid-animation screenshot never looks like a low score */
-  var el=$('score-num'),start=null,from=Math.max(62,r.score-16);
+  var el=$('score-num'),start=null,from=Math.max(62,r.score-8);
   el.textContent=from;
-  function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/750);
+  function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/450);
     el.textContent=Math.round(from+(r.score-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.textContent=r.score}
   requestAnimationFrame(step);
-  setTimeout(function(){el.textContent=r.score},1100);
+  setTimeout(function(){el.textContent=r.score},700);
 }
 
 $('copy-btn').addEventListener('click',function(){
   if(!lastResult)return;
-  var r=lastResult;
-  var text='🪞 我的颜值测评结果\n颜值分：'+r.score+' 分 · 段位「'+r.tier.name+'」\n同款氛围：'+r.arch.desc+'\n'+
-    DIMS.map(function(n,d){return n+' '+r.dims[d]}).join(' / ')+'\n'+ROASTS[r.tier.name]+'\n（趣味测试，结果仅供娱乐）';
+  var r=lastResult,t=r.type;
+  var text='我的「社交第一眼」人设测出来了\n类型：'+t.name+'（'+t.traits.join(' / ')+'）\n'+t.impression+
+    '\n颜值分：'+r.score+' 分 · 段位「'+r.tier.name+'」\n'+
+    DIMS.map(function(n,d){return n+' '+r.dims[d]}).join(' / ')+'\n'+t.roast+'\n（趣味测试，结果仅供娱乐）';
   function done(){toast('结果文案已复制，去发给朋友看吧 ♡')}
   function fallback(){
     var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
